@@ -9,10 +9,7 @@ class AuthApi {
     try {
       final response = await ApiClient.post(
         ApiEndpoints.login,
-        body: {
-          "email": "sauravdarji@theindia.in",
-          "password": "India@123",
-        },
+        body: {"email": "sauravdarji@theindia.in", "password": "India@123"},
       );
 
       if (response.statusCode == 200) {
@@ -20,10 +17,7 @@ class AuthApi {
 
         final token = data['data']['token'];
 
-        await PreferencesManage.setString(
-          PreferencesManage.token,
-          token,
-        );
+        await PreferencesManage.setString(PreferencesManage.token, token);
 
         if (kDebugMode) {
           print("Token refreshed: $token");
@@ -40,4 +34,3 @@ class AuthApi {
     }
   }
 }
-

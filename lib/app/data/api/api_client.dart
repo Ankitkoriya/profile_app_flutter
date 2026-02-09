@@ -12,25 +12,24 @@ class ApiClient {
       throw Exception("No Internet");
     }
 
-    final token =
-    (await PreferencesManage.getString(PreferencesManage.token))?.trim();
+    final token = (await PreferencesManage.getString(
+      PreferencesManage.token,
+    ))?.trim();
 
-    return http.get(
-      Uri.parse(url),
-      headers: _headers(token),
-    );
+    return http.get(Uri.parse(url), headers: _headers(token));
   }
 
   static Future<http.Response> post(
-      String url, {
-        Map<String, dynamic>? body,
-      }) async {
+    String url, {
+    Map<String, dynamic>? body,
+  }) async {
     if (!await _checkInternet()) {
       throw Exception("No Internet");
     }
 
-    final token =
-    (await PreferencesManage.getString(PreferencesManage.token))?.trim();
+    final token = (await PreferencesManage.getString(
+      PreferencesManage.token,
+    ))?.trim();
 
     return http.post(
       Uri.parse(url),
@@ -62,8 +61,7 @@ class ApiClient {
     return {
       'Content-Type': 'application/json',
       'Accept': 'application/json',
-      if (token != null && token.isNotEmpty)
-        'Authorization': 'Bearer $token',
+      if (token != null && token.isNotEmpty) 'Authorization': 'Bearer $token',
     };
   }
 }
